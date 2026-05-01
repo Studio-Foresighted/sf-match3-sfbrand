@@ -34,7 +34,7 @@ export class Game {
         // Load Assets
         const [bgTexture, logoTexture] = await Promise.all([
             Assets.load('/assets/artworx-alchemy-bg.png'),
-            Assets.load('/assets/artworx-alchemy-trans.png')
+            Assets.load('/assets/foresighted-fable-transparent.png')
         ]);
 
         // Setup Background

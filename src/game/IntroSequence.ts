@@ -75,8 +75,8 @@ export class IntroSequence {
         
         // Load videos, button, and logo
         Assets.add({ alias: 'introVideo', src: '/assets/video/artworx-alchemy-intro.mp4' });
-        Assets.add({ alias: 'loopVideo', src: '/assets/video/start-screen-loop-bg.mp4' });
-        Assets.add({ alias: 'loopVideoMobile', src: '/assets/video/start-screen-loop-bg-mobile.mp4' });
+        Assets.add({ alias: 'loopVideo', src: '/assets/video/sf-fable-start-3.mp4' });
+        Assets.add({ alias: 'loopVideoMobile', src: '/assets/video/sf-fable-start-3.mp4' });
         Assets.add({ alias: 'startButton', src: '/assets/start-button.png' });
         Assets.add({ alias: 'logo', src: '/assets/artworx-alchemy-trans.png' });
         Assets.add({ alias: 'character', src: '/assets/red-alchemist-jump-skirt-nowhite5.png' }); // Preload character
@@ -109,9 +109,109 @@ export class IntroSequence {
             window.removeEventListener('loadingComplete', onLoadingComplete);
             // Ensure fonts are loaded before creating text
             await document.fonts.ready;
-            this.setupLogoState();
+            this.setupLoopState();
         };
         window.addEventListener('loadingComplete', onLoadingComplete);
+    }
+
+    private ensureInteractionStarted() {
+        if ((window as any).hasInteracted) return;
+
+        if ((window as any).unlockAudio) (window as any).unlockAudio();
+        if ((window as any).playAudioEvent) (window as any).playAudioEvent('init');
+        (window as any).hasInteracted = true;
+    }
+
+    private ensureLoopStartScreen() {
+        const isMobile = this.app.screen.width < 768;
+        const loopKey = '/assets/video/sf-fable-start-3.mp4';
+        const loopAssetAlias = isMobile ? 'loopVideoMobile' : 'loopVideo';
+
+        let loopSource: HTMLVideoElement | null = null;
+        if ((window as any).preloadedVideos && (window as any).preloadedVideos[loopKey]) {
+            loopSource = (window as any).preloadedVideos[loopKey];
+        } else {
+            const loopTexture = Assets.get(loopAssetAlias);
+            loopSource = loopTexture.source.resource;
+        }
+
+        if (loopSource && loopSource.tagName === 'VIDEO') {
+            loopSource.loop = true;
+            loopSource.muted = true;
+            loopSource.playsInline = true;
+        }
+
+        if (!this.loopVideoSprite) {
+            const loopTexture = Texture.from(loopSource as HTMLVideoElement);
+            this.loopVideoSprite = new Sprite(loopTexture);
+            this.loopVideoSprite.anchor.set(0.5);
+            this.loopVideoSprite.alpha = 0;
+            this.container.addChild(this.loopVideoSprite);
+        }
+
+        if (!this.startButton) {
+            const btnTexture = Assets.get('startButton');
+            this.startButton = new Sprite(btnTexture);
+            this.startButton.anchor.set(0.5);
+            this.startButton.alpha = 0;
+            this.startButton.eventMode = 'static';
+            this.startButton.cursor = 'pointer';
+            this.startButton.on('pointerdown', () => {
+                this.ensureInteractionStarted();
+                if ((window as any).playAudioEvent) (window as any).playAudioEvent('start_button_click');
+                this.showCharacterSelection();
+            });
+            this.container.addChild(this.startButton);
+        }
+
+        this.resizeSprite(this.loopVideoSprite, true);
+
+        return loopSource;
+    }
+
+    private animateStartButton() {
+        if (!this.startButton) return;
+
+        gsap.killTweensOf(this.startButton);
+        gsap.killTweensOf(this.startButton.scale);
+        this.startButton.visible = true;
+        gsap.to(this.startButton, { alpha: 1, duration: 1, delay: 0.5 });
+        gsap.to(this.startButton.scale, {
+            x: this.startButton.scale.x * 1.05,
+            y: this.startButton.scale.y * 1.05,
+            duration: 0.8,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut'
+        });
+    }
+
+    private setupLoopState() {
+        if ((window as any).showMuteButton) {
+            (window as any).showMuteButton(false);
+        }
+
+        const loopSource = this.ensureLoopStartScreen();
+        this.resize();
+
+        if (loopSource && loopSource.tagName === 'VIDEO') {
+            try {
+                loopSource.pause();
+                loopSource.currentTime = 0;
+            } catch (e) {
+                console.warn('Could not reset loop video time', e);
+            }
+
+            loopSource.play().catch((e: any) => console.error('Loop play failed', e));
+        }
+
+        if (this.loopVideoSprite) {
+            gsap.killTweensOf(this.loopVideoSprite);
+            this.loopVideoSprite.alpha = 0;
+            gsap.to(this.loopVideoSprite, { alpha: 1, duration: 0.8, ease: 'power2.out' });
+        }
+
+        this.animateStartButton();
     }
 
     setupLogoState() {
@@ -183,13 +283,7 @@ export class IntroSequence {
         this.started = true;
 
         // Check for interaction/audio start
-        if (!(window as any).hasInteracted) {
-            // Unlock Audio Globally (Mobile)
-            if ((window as any).unlockAudio) (window as any).unlockAudio();
-
-            if ((window as any).playAudioEvent) (window as any).playAudioEvent('init');
-            (window as any).hasInteracted = true;
-        }
+        this.ensureInteractionStarted();
 
         if ((window as any).playAudioEvent) (window as any).playAudioEvent('intro_start');
         
@@ -250,44 +344,7 @@ export class IntroSequence {
 
         this.resizeSprite(this.introVideoSprite, true, true); // true = isVideo, true = limit
 
-        // Setup Loop Video (Hidden)
-        const isMobile = this.app.screen.width < 768;
-        const loopKey = isMobile ? '/assets/video/start-screen-loop-bg-mobile.mp4' : '/assets/video/start-screen-loop-bg.mp4';
-        const loopAssetAlias = isMobile ? 'loopVideoMobile' : 'loopVideo';
-
-        let loopSource: HTMLVideoElement | null = null;
-        if ((window as any).preloadedVideos && (window as any).preloadedVideos[loopKey]) {
-            loopSource = (window as any).preloadedVideos[loopKey];
-        } else {
-            const loopTexture = Assets.get(loopAssetAlias);
-            loopSource = loopTexture.source.resource;
-        }
-        
-        if (loopSource && loopSource.tagName === 'VIDEO') {
-            loopSource.loop = true;
-            loopSource.muted = true; // Loop is bg, keep muted? Or maybe user wants audio? Usually bg loops are muted.
-            loopSource.playsInline = true;
-        }
-
-        const loopTexture = Texture.from(loopSource as HTMLVideoElement);
-        this.loopVideoSprite = new Sprite(loopTexture);
-        this.loopVideoSprite.anchor.set(0.5);
-        this.loopVideoSprite.alpha = 0;
-        this.container.addChild(this.loopVideoSprite);
-        this.resizeSprite(this.loopVideoSprite, true);
-
-        // Setup Start Button (Hidden)
-        const btnTexture = Assets.get('startButton');
-        this.startButton = new Sprite(btnTexture);
-        this.startButton.anchor.set(0.5);
-        this.startButton.alpha = 0;
-        this.startButton.eventMode = 'static';
-        this.startButton.cursor = 'pointer';
-        this.startButton.on('pointerdown', () => {
-            if ((window as any).playAudioEvent) (window as any).playAudioEvent('start_button_click');
-            this.showCharacterSelection();
-        });
-        this.container.addChild(this.startButton);
+        this.ensureLoopStartScreen();
         
         // Ensure everything is positioned correctly (especially the mute button)
         this.resize();
@@ -356,19 +413,7 @@ export class IntroSequence {
         gsap.to(this.introVideoSprite, { alpha: 0, duration: 1 });
         gsap.to(this.loopVideoSprite, { alpha: 1, duration: 1 });
 
-        // Show Button
-        if (this.startButton) {
-            gsap.to(this.startButton, { alpha: 1, duration: 1, delay: 0.5 });
-            // Add a pulse effect to the button
-            gsap.to(this.startButton.scale, { 
-                x: this.startButton.scale.x * 1.05, 
-                y: this.startButton.scale.y * 1.05, 
-                duration: 0.8, 
-                yoyo: true, 
-                repeat: -1, 
-                ease: "sine.inOut" 
-            });
-        }
+        this.animateStartButton();
     }
 
     showCharacterSelection() {
