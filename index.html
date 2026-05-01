@@ -202,6 +202,153 @@
       .sound-mute .sound--wave_two { transform: rotate(-45deg) translate3d(0, 50%, 0); }
       .sound-mute .sound--wave_three { opacity: 0; transform: translateX(-46%); height: 20%; }
 
+      .sc-volume-dock {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 9500;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 8px 10px;
+        border: 3px solid #000;
+        border-radius: 20px;
+        background: linear-gradient(180deg, #fff2b0 0%, #f4ba2a 55%, #d98a00 100%);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38), inset 0 3px 0 rgba(255, 255, 255, 0.45);
+      }
+
+      .sc-volume-dock::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(92, 42, 7, 0.35);
+      }
+
+      .sc-volume-toggle {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid #000;
+        background: linear-gradient(180deg, #ff6b57 0%, #d7301f 100%);
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 7px 0 #7f1212;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+      }
+
+      .sc-volume-toggle:hover {
+        filter: brightness(1.04);
+      }
+
+      .sc-volume-toggle:active {
+        transform: translateY(4px);
+        box-shadow: 0 3px 0 #7f1212;
+      }
+
+      .sc-volume-toggle.is-muted {
+        background: linear-gradient(180deg, #8e2d2d 0%, #4f1515 100%);
+        box-shadow: 0 7px 0 #240909;
+        filter: saturate(0.85);
+      }
+
+      .sc-volume-icon-muted {
+        display: none;
+      }
+
+      .sc-volume-toggle.is-muted .sc-volume-icon-live,
+      .sc-volume-menu-toggle.is-muted .sc-volume-icon-live {
+        display: none;
+      }
+
+      .sc-volume-toggle.is-muted .sc-volume-icon-muted,
+      .sc-volume-menu-toggle.is-muted .sc-volume-icon-muted {
+        display: inline-block;
+      }
+
+      .sc-volume-stack {
+        position: relative;
+        z-index: 1;
+        min-width: 44px;
+        padding: 8px 4px 4px;
+        border: 3px solid #000;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.24);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sc-volume-caption {
+        font-size: 11px;
+        color: #fff;
+        letter-spacing: 1px;
+        -webkit-text-stroke: 0.7px #000;
+      }
+
+      .sc-volume-slider-vertical {
+        -webkit-appearance: slider-vertical;
+        appearance: slider-vertical;
+        width: 32px;
+        height: 128px;
+        cursor: pointer;
+        accent-color: #c62828;
+        padding: 0 2px;
+      }
+
+      .sc-volume-slider-vertical::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 3px solid #000;
+        background: linear-gradient(180deg, #fff2c7 0%, #f2b01e 100%);
+        box-shadow: 0 4px 0 #8a1e12;
+      }
+
+      .sc-volume-slider-vertical::-webkit-slider-runnable-track {
+        width: 18px;
+        border-radius: 999px;
+        border: 2px solid #000;
+        background: linear-gradient(180deg, #ffb3a8 0%, #da291c 100%);
+      }
+
+      .sc-volume-slider-vertical::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 3px solid #000;
+        background: linear-gradient(180deg, #fff2c7 0%, #f2b01e 100%);
+        box-shadow: 0 4px 0 #8a1e12;
+      }
+
+      .sc-volume-slider-vertical::-moz-range-track {
+        width: 18px;
+        border-radius: 999px;
+        border: 2px solid #000;
+        background: linear-gradient(180deg, #ffb3a8 0%, #da291c 100%);
+      }
+
+      .sc-volume-readout {
+        min-width: 40px;
+        text-align: center;
+        font-size: 14px;
+        color: #fff;
+        -webkit-text-stroke: 0.8px #000;
+      }
+
       /* --- CHARACTER SELECTION --- */
       #character-selection {
         position: absolute;
@@ -910,6 +1057,67 @@
         height: 4px;
       }
 
+      .sc-volume-menu {
+        margin: 12px 0;
+        padding: 14px 16px;
+        border: 3px solid #000;
+        border-radius: 18px;
+        background: linear-gradient(180deg, #fff2b0 0%, #f4ba2a 60%, #d98a00 100%);
+        box-shadow: 0 8px 0 rgba(92, 42, 7, 0.35);
+      }
+
+      .sc-volume-menu-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .sc-volume-menu-title {
+        font-size: 18px;
+        color: #fff;
+        -webkit-text-stroke: 0.8px #000;
+        letter-spacing: 1px;
+      }
+
+      .sc-volume-menu-toggle {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 3px solid #000;
+        background: linear-gradient(180deg, #ff6c97 0%, #ec407a 100%);
+        color: #fff;
+        cursor: pointer;
+        font-size: 20px;
+        box-shadow: 0 5px 0 #7c1639;
+      }
+
+      .sc-volume-menu-toggle.is-muted {
+        background: linear-gradient(180deg, #bdbdbd 0%, #8b8b8b 100%);
+        box-shadow: 0 5px 0 #505050;
+      }
+
+      .sc-volume-menu-body {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sc-volume-slider-inline {
+        flex: 1;
+        accent-color: #ff4b7d;
+        cursor: pointer;
+      }
+
+      .sc-volume-menu-readout {
+        min-width: 52px;
+        color: #fff;
+        font-size: 18px;
+        text-align: right;
+        -webkit-text-stroke: 0.8px #000;
+      }
+
       /* Confirmation Modal */
       #sc-confirm-modal {
         position: absolute;
@@ -999,6 +1207,39 @@
           top: 20px;
           right: 20px;
           transform: scale(1);
+        }
+
+        .sc-volume-dock {
+          right: 14px;
+          bottom: 14px;
+          padding: 8px 6px 8px;
+          gap: 6px;
+          border-radius: 16px;
+        }
+
+        .sc-volume-toggle {
+          width: 40px;
+          height: 40px;
+          font-size: 18px;
+        }
+
+        .sc-volume-stack {
+          min-width: 40px;
+          padding: 6px 3px 3px;
+          gap: 4px;
+        }
+
+        .sc-volume-slider-vertical {
+          width: 28px;
+          height: 100px;
+        }
+
+        .sc-volume-caption {
+          font-size: 10px;
+        }
+
+        .sc-volume-readout {
+          font-size: 12px;
         }
         
         /* Mobile Video Adjustment */
@@ -1092,6 +1333,18 @@
         <div class="sound--wave sound--wave_one"></div>
         <div class="sound--wave sound--wave_two"></div>
         <div class="sound--wave sound--wave_three"></div>
+      </div>
+    </div>
+
+    <div class="sc-volume-dock" id="start-volume-control">
+      <button class="sc-volume-toggle" id="start-volume-toggle" type="button" aria-label="Toggle music mute">
+        <i class="fa fa-volume-up sc-volume-icon-live"></i>
+        <i class="fa fa-ban sc-volume-icon-muted"></i>
+      </button>
+      <div class="sc-volume-stack">
+        <div class="sc-volume-caption">VOL</div>
+        <input class="sc-volume-slider-vertical" id="start-volume-slider" type="range" min="0" max="100" value="50" orient="vertical">
+        <div class="sc-volume-readout" id="start-volume-readout">50%</div>
       </div>
     </div>
 
@@ -1264,6 +1517,19 @@
             FORCE RESHUFFLE <i class="fa fa-refresh"></i>
         </div>
         <div class="sc-menu-option" id="btn-mute-music" onclick="window.toggleMusicMute()">MUTE MUSIC</div>
+        <div class="sc-volume-menu">
+          <div class="sc-volume-menu-head">
+            <div class="sc-volume-menu-title">MUSIC VOLUME</div>
+            <button class="sc-volume-menu-toggle" id="pause-volume-toggle" type="button" aria-label="Toggle music mute">
+              <i class="fa fa-volume-up sc-volume-icon-live"></i>
+              <i class="fa fa-ban sc-volume-icon-muted"></i>
+            </button>
+          </div>
+          <div class="sc-volume-menu-body">
+            <input class="sc-volume-slider-inline" id="pause-volume-slider" type="range" min="0" max="100" value="50">
+            <div class="sc-volume-menu-readout" id="pause-volume-readout">50%</div>
+          </div>
+        </div>
         <div class="sc-menu-option" id="btn-mute-sfx" onclick="window.toggleSfxMute()">MUTE SFX</div>
         <div class="sc-menu-option btn-quit" onclick="window.showConfirm('QUIT GAME?', () => location.reload())">QUIT</div>
       </div>
@@ -1303,6 +1569,10 @@
         var underglow = document.getElementById('loaderUnderglow');
         var loader = document.getElementById('appLoader');
         var muteBtn = document.getElementById('muteBtn');
+        var startVolumeControl = document.getElementById('start-volume-control');
+        var startVolumeToggle = document.getElementById('start-volume-toggle');
+        var startVolumeSlider = document.getElementById('start-volume-slider');
+        var startVolumeReadout = document.getElementById('start-volume-readout');
         var initOverlay = document.getElementById('sc-init-overlay');
         var initBtn = document.getElementById('sc-init-btn');
         
@@ -1528,11 +1798,19 @@
         var scoreVal = document.getElementById('sc-score-val');
         var movesVal = document.getElementById('sc-moves-val');
         var pauseMenu = document.getElementById('sc-pause-menu');
+        var pauseVolumeToggle = document.getElementById('pause-volume-toggle');
+        var pauseVolumeSlider = document.getElementById('pause-volume-slider');
+        var pauseVolumeReadout = document.getElementById('pause-volume-readout');
         var menuBtn = document.getElementById('sc-menu-trigger');
         var isPaused = false;
 
+        window.showStartVolumeControl = function(show) {
+          if (startVolumeControl) startVolumeControl.style.display = show ? 'flex' : 'none';
+        };
+
         window.showHUD = function(show) {
           if (hud) hud.style.display = show ? 'block' : 'none';
+          if (window.showStartVolumeControl) window.showStartVolumeControl(false);
           
           // Handle Character Container Fade-in
           var charContainer = document.getElementById('sc-character-container');
@@ -1678,6 +1956,21 @@
             window.dispatchEvent(event);
           });
         }
+
+        [startVolumeSlider, pauseVolumeSlider].forEach(function(slider) {
+          if (!slider) return;
+          slider.addEventListener('input', function() {
+            window.setMusicVolume(Number(this.value) / 100);
+          });
+        });
+
+        [startVolumeToggle, pauseVolumeToggle].forEach(function(btn) {
+          if (!btn) return;
+          btn.addEventListener('click', function() {
+            window.toggleMusicMute();
+          });
+        });
+
       })();
     </script>
     <script type="module" src="/src/main.ts"></script>
@@ -1958,11 +2251,73 @@
         AUDIO.bgmMain.loop = true;
         AUDIO.bgmGame.forEach(a => a.loop = true);
 
+        const DEFAULT_MUSIC_VOLUME = 0.5;
+
+        const startVolumeToggle = document.getElementById('start-volume-toggle');
+        const startVolumeSlider = document.getElementById('start-volume-slider');
+        const startVolumeReadout = document.getElementById('start-volume-readout');
+        const pauseVolumeToggle = document.getElementById('pause-volume-toggle');
+        const pauseVolumeSlider = document.getElementById('pause-volume-slider');
+        const pauseVolumeReadout = document.getElementById('pause-volume-readout');
+
         let currentBGM = null;
         let isMuted = false; // Global mute (deprecated/video only)
         let isMusicMuted = false;
         let isSfxMuted = false;
         let audioWatchdogInterval = null;
+        let musicVolume = DEFAULT_MUSIC_VOLUME;
+        let volumeBeforeMute = DEFAULT_MUSIC_VOLUME;
+
+        function updateMusicVolumeUI() {
+          const volumePercent = Math.round(musicVolume * 100);
+          const volumeText = volumePercent + '%';
+          const isEffectivelyMuted = isMusicMuted || volumePercent === 0;
+
+          if (startVolumeSlider) startVolumeSlider.value = String(volumePercent);
+          if (pauseVolumeSlider) pauseVolumeSlider.value = String(volumePercent);
+          if (startVolumeReadout) startVolumeReadout.innerText = volumeText;
+          if (pauseVolumeReadout) pauseVolumeReadout.innerText = volumeText;
+
+          if (startVolumeToggle) {
+            startVolumeToggle.classList.toggle('is-muted', isEffectivelyMuted);
+            startVolumeToggle.setAttribute('aria-pressed', String(isEffectivelyMuted));
+          }
+
+          if (pauseVolumeToggle) {
+            pauseVolumeToggle.classList.toggle('is-muted', isEffectivelyMuted);
+            pauseVolumeToggle.setAttribute('aria-pressed', String(isEffectivelyMuted));
+          }
+
+          const btn = document.getElementById('btn-mute-music');
+          if (btn) {
+            btn.innerText = isMusicMuted ? 'UNMUTE MUSIC' : 'MUTE MUSIC';
+            btn.classList.toggle('grey', isMusicMuted);
+          }
+        }
+
+        function applyMusicVolume() {
+          const effectiveVolume = isMusicMuted ? 0 : musicVolume;
+
+          AUDIO.bgmMain.volume = effectiveVolume;
+          AUDIO.bgmMain.muted = isMusicMuted;
+          AUDIO.bgmGame.forEach(a => {
+            a.volume = effectiveVolume;
+            a.muted = isMusicMuted;
+          });
+
+          if (currentBGM) {
+            currentBGM.volume = effectiveVolume;
+            currentBGM.muted = isMusicMuted;
+          }
+        }
+
+        window.setMusicVolume = function(value) {
+          const clampedValue = Math.max(0, Math.min(1, value));
+          musicVolume = clampedValue;
+          isMusicMuted = clampedValue === 0;
+          applyMusicVolume();
+          updateMusicVolumeUI();
+        };
 
         function startAudioWatchdog() {
             if (audioWatchdogInterval) clearInterval(audioWatchdogInterval);
@@ -1991,19 +2346,16 @@
         }
 
         window.toggleMusicMute = function() {
-            isMusicMuted = !isMusicMuted;
-            const btn = document.getElementById('btn-mute-music');
-            if (btn) {
-                btn.innerText = isMusicMuted ? "UNMUTE MUSIC" : "MUTE MUSIC";
-                if (isMusicMuted) btn.classList.add('grey');
-                else btn.classList.remove('grey');
+            if (isMusicMuted) {
+                isMusicMuted = false;
+                musicVolume = volumeBeforeMute;
+            } else {
+                volumeBeforeMute = musicVolume > 0 ? musicVolume : DEFAULT_MUSIC_VOLUME;
+                isMusicMuted = true;
+                musicVolume = 0;
             }
-            
-            if (currentBGM) {
-                currentBGM.muted = isMusicMuted;
-            }
-            AUDIO.bgmMain.muted = isMusicMuted;
-            AUDIO.bgmGame.forEach(a => a.muted = isMusicMuted);
+            applyMusicVolume();
+            updateMusicVolumeUI();
         };
 
         window.toggleSfxMute = function() {
@@ -2042,8 +2394,8 @@
                 case 'init': // Called on first user interaction
                     if (!currentBGM) {
                         currentBGM = AUDIO.bgmMain;
-                        currentBGM.volume = 1.0;
                     }
+                  applyMusicVolume();
                     // Always try to play if paused, even if we set it before
                     if (!isMusicMuted && currentBGM.paused) {
                         currentBGM.play().catch(e => console.log("Autoplay blocked", e));
@@ -2058,12 +2410,13 @@
                             currentBGM.play().catch(e => {});
                         }
                         
-                        // Ease down to 50%
+                        // Ease down relative to the chosen music volume
                         let vol = currentBGM.volume;
+                        const targetVolume = isMusicMuted ? 0 : Math.max(0, musicVolume * 0.5);
                         const fade = setInterval(() => {
-                            if (vol > 0.5) {
+                          if (vol > targetVolume) {
                                 vol -= 0.05;
-                                currentBGM.volume = Math.max(0.5, vol);
+                            currentBGM.volume = Math.max(targetVolume, vol);
                             } else {
                                 clearInterval(fade);
                             }
@@ -2073,12 +2426,13 @@
                     break;
                 case 'intro_end':
                     if (currentBGM) {
-                        // Ease up to 90%
+                        // Restore to the chosen music volume
                         let vol = currentBGM.volume;
+                        const targetVolume = isMusicMuted ? 0 : musicVolume;
                         const fade = setInterval(() => {
-                            if (vol < 0.9) {
+                          if (vol < targetVolume) {
                                 vol += 0.05;
-                                currentBGM.volume = Math.min(0.9, vol);
+                            currentBGM.volume = Math.min(targetVolume, vol);
                             } else {
                                 clearInterval(fade);
                             }
@@ -2097,10 +2451,8 @@
                         currentBGM.currentTime = 0;
                     }
                     currentBGM = AUDIO.bgmGame[Math.floor(Math.random() * AUDIO.bgmGame.length)];
-                    currentBGM.volume = 0.6;
-                    currentBGM.muted = isMusicMuted; // Apply current mute state
-                    if (!isMusicMuted) currentBGM.play();
-                    else currentBGM.play(); // Play anyway so unmuting works, just muted
+                  applyMusicVolume();
+                  currentBGM.play().catch(e => console.log('Game music blocked', e));
                     break;
                 case 'video_door':
                     playSfx('doorOpen');
@@ -2155,6 +2507,9 @@
                 window.playAudioEvent('character_select');
             });
         }
+
+        applyMusicVolume();
+        updateMusicVolumeUI();
       })();
 
       // --- FIREWORKS LOGIC ---

@@ -186,9 +186,21 @@ export class IntroSequence {
         });
     }
 
+    private syncStartScreenMusic() {
+        if ((window as any).playAudioEvent) (window as any).playAudioEvent('init');
+
+        if ((window as any).hasInteracted) return;
+
+        const startMusicOnFirstInteraction = () => this.ensureInteractionStarted();
+        window.addEventListener('pointerdown', startMusicOnFirstInteraction, { once: true });
+    }
+
     private setupLoopState() {
         if ((window as any).showMuteButton) {
             (window as any).showMuteButton(false);
+        }
+        if ((window as any).showStartVolumeControl) {
+            (window as any).showStartVolumeControl(true);
         }
 
         const loopSource = this.ensureLoopStartScreen();
@@ -211,6 +223,7 @@ export class IntroSequence {
             gsap.to(this.loopVideoSprite, { alpha: 1, duration: 0.8, ease: 'power2.out' });
         }
 
+        this.syncStartScreenMusic();
         this.animateStartButton();
     }
 
@@ -460,6 +473,7 @@ export class IntroSequence {
 
         // Show Supercell HUD
         if ((window as any).showHUD) (window as any).showHUD(true);
+        if ((window as any).showStartVolumeControl) (window as any).showStartVolumeControl(false);
 
         // Force hide all HTML UI elements
         if ((window as any).showLoader) (window as any).showLoader(false);
@@ -519,7 +533,7 @@ export class IntroSequence {
         this.startButton.y = this.app.screen.height * 0.85;
         
         // Responsive button size
-        const targetWidth = Math.min(300, this.app.screen.width * 0.6);
+        const targetWidth = Math.min(270, this.app.screen.width * 0.54);
         const scale = targetWidth / this.startButton.texture.width;
         this.startButton.scale.set(scale);
     }
